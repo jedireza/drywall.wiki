@@ -17,6 +17,6 @@ The User schema has a field `isActive` which the login screen uses to validate c
 
 There are certainly some ideas/projects that could be wildly successful and never use the Admin role in Drywall. You're not required to make use of it. However, once a system has users, we usually need a way to manage and support them.
 
-There are some important differences between what Account and Admin roles were designed for. Think of Accounts as the "customer" of a system and think of Admins as the "owners" or "moderators". Take a support ticket feature for example. Accounts would be the users that created support tickets, while Admins would be the users who could see all tickets, reply to them, be assigned to them and see aggregate reports about them.
+There are some important differences between what Account and Admin roles were designed for. Think of Accounts as the "customer" of a system and think of Admins as the "owners" or "moderators". Take a support ticket feature for example. Accounts would be the users that created support tickets, while Admins would be the users who could see all tickets, be assigned to them, reply to them and see reports about them.
 
 __Why are roles separate from Users?__ For sanity really. Did you realize that both Admins and Accounts are indeed Users? Both of them need to login, both of them can forget their passwords and have them reset. Storing this information on both the Account and Admin schemas would complicate the login logic, which could push us to create two separate login screens or overly abstract it.
