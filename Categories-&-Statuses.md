@@ -2,8 +2,8 @@ This goal of this page is to explain the reasons and potential use cases behind 
 
  - `/schema/Category.js`
  - `/schema/Status.js`
+ - `/schema/StatusLog.js`
 
 Note: Out of the box, nothing in Drywall uses categories, it's there for convenience and can be removed without worry.
 
 ### Statuses
-
