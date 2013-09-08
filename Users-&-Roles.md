@@ -1,4 +1,4 @@
-This goal of this page is to explain the connection between users and their roles. To best understand what these concepts see these schema files from the project:
+This goal of this page is to explain the connection between users and their roles. To best understand these concepts see these schema files from the project:
 
  - `/schema/User.js`
  - `/schema/Account.js`
