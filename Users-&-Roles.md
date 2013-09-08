@@ -20,3 +20,112 @@ There are certainly some ideas/projects that could be wildly successful and neve
 There are some important differences between what Account and Admin roles were designed for. Think of Accounts as the "customer" of a system and think of Admins as the "owners" or "moderators". Take a support ticket feature for example. Accounts would be the users that created support tickets, while Admins would be the users who could see all tickets, be assigned to them, reply to them and see reports about them.
 
 __Why are roles separate from Users?__ For sanity really. Did you realize that both Admins and Accounts are indeed Users? Both of them need to login, both of them can forget their passwords and have them reset. Storing user information on both the Account and Admin schemas would complicate the login logic, forcing us to overly abstract it or even duplicate it by creating two separate login screens.
+
+__Can I have more than two roles?__ Yes.
+
+### Adding a New Role
+
+Let's say that we wanted to create a new role in our system for our Affiliates. Here are the steps to extend the system for a new role.
+
+#### Step 1
+
+Create the Affiliate schema `/schema/Affiliate.js`
+
+```js
+'use strict';
+
+exports = module.exports = function(app, mongoose) {
+  var affiliateSchema = new mongoose.Schema({
+    user: {
+      id: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      name: { type: String, default: '' }
+    },
+    company: { type: String, default: '' },
+    phone: { type: String, default: '' },
+    zip: { type: String, default: '' }
+  });
+  affiliateSchema.plugin(require('./plugins/pagedFind'));
+  affiliateSchema.index({ user: 1 });
+  affiliateSchema.set('autoIndex', (app.get('env') === 'development'));
+  app.db.model('Affiliate', affiliateSchema);
+};
+```
+
+#### Step 2
+
+Add the new schema to `/models.js`
+
+```js
+...
+require('./schema/Affiliate')(app, mongoose);
+...
+```
+
+#### Step 3
+
+Extend the roles field in `/schema/User.js`
+
+```js
+...
+roles: {
+  admin: { type: mongoose.Schema.Types.ObjectId, ref: 'Admin' },
+  account: { type: mongoose.Schema.Types.ObjectId, ref: 'Account' },
+  affiliate: { type: mongoose.Schema.Types.ObjectId, ref: 'Affiliate' }
+},
+...
+```
+
+#### Step 4
+
+Update the `passport.deserializeUser` method in the `/passport.js` file to populate the affiliate role too.
+
+```js
+passport.deserializeUser(function(id, done) {
+  app.db.models.User.findOne({ _id: id }).populate('roles.admin').populate('roles.account').populate('roles.affiliate').exec(function(err, user) {
+    if (user.roles && user.roles.admin) {
+      user.roles.admin.populate("groups", function(err, admin) {
+        done(err, user);
+      });
+    }
+    else {
+      done(err, user);
+    }
+  });
+});
+```
+
+#### Step 5
+
+Create an `ensureAffiliate` middleware function In `/routes.js`
+
+```js
+...
+function ensureAffiliate(req, res, next) {
+  if (req.user.canPlayRoleOf('affiliate')) {
+    return next();
+  }
+  res.redirect('/');
+}
+...
+```
+
+Use the new middleware function on the routes for affiliate views
+
+```js
+...
+//affiliate
+app.all('/affiliate*', ensureAuthenticated);
+app.all('/affiliate*', ensureAffiliate);
+app.get('/affiliate/', require('./views/affiliate/index').init);
+...
+```
+
+#### Further Steps
+
+You'll probably want to create admin views to manage Affiliates like we have for Accounts. Simply reference the code in `/public/views/admin/accounts/` and `/views/admin/accounts/` and create what you need for affiliates.
+
+If you want the global admin search to also include Affiliates you'll need to make sure you have a `search` field on the `/schema/Affiliate.js` file (like we do for Accounts) and then extend the `/views/admin/search/index.js` file to search Affiliates also.
+
+### Use the Force
+
+I hope this was helpful. If you have questions or think this page should be expanded please contribute to the project by opening an issue or updating this page.
