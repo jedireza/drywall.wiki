@@ -153,4 +153,4 @@ If you want the global admin search to also include Affiliates you'll need to ma
 
 ### Use the Force
 
-I hope this was helpful. If you have questions or think this page should be expanded please contribute to the project by opening an issue or updating this page.
+I hope this was helpful. If you have questions or think this page should be expanded please contribute by opening an issue or updating this page.
