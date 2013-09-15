@@ -13,11 +13,11 @@ The User schema was designed to facilitate the login system no matter what role 
 
 The User schema has a field `isActive` which the login screen uses to validate credentials. It can be used as a simple way to prevent a user from logging in. It's not recommended to make it represent anything more than that.
 
-### Roles (Accounts, Admins & _______)
+### Roles (Accounts, Admins & _Custom_)
 
 There are certainly some ideas/projects that could be wildly successful and never use the Admin role in Drywall. You're not required to make use of it. However, once a system has users, we usually need a way to manage and support them.
 
-There are some important differences between what Account and Admin roles were designed for. Think of Accounts as the "customer" of a system and think of Admins as the "owners" or "moderators". Take a support ticket feature for example. Accounts would be the users that created support tickets, while Admins would be the users who could see all tickets, be assigned to them, reply to them and see reports about them.
+There are some important differences between what Account and Admin roles were designed for. Think of Accounts as the "customer" of a system and think of Admins as the "owners" and/or "employees". Take a support ticket feature for example. Accounts would be the users that created support tickets, while Admins would be the users who could see all tickets, be assigned to them, reply to them and see reports about them.
 
 __Why are roles separate from Users?__ For sanity really. Did you realize that both Admins and Accounts are indeed Users? Both of them need to login, both of them can forget their passwords and have them reset. Storing user information on both the Account and Admin schemas would complicate the login logic, forcing us to overly abstract it or even duplicate it by creating two separate login screens.
 
@@ -150,6 +150,18 @@ app.get('/affiliate/', require('./views/affiliate/index').init);
 You'll probably want to create admin views to manage Affiliates like we have for Accounts. Simply reference the code in `/public/views/admin/accounts/` and `/views/admin/accounts/` and create what you need for affiliates.
 
 If you want the global admin search to also include Affiliates you'll need to make sure you have a `search` field on the `/schema/Affiliate.js` file (like we do for Accounts) and then extend the `/views/admin/search/index.js` file to search Affiliates also.
+
+#### Thinking About Registration
+
+The registration feature that comes with Drywall won't work for our new `Affiliate` role. As it shouldn't. Affiliates, like Admins, should be unique enough roles that they deserve a unique creation flow. Remember that Admins can't register either. And that makes sense, we create other Admins in the backend, if we have permission to of course.
+
+#### Roles -vs- Groups
+
+Roles should be unique enough to deserve their own schema. For example, if I'm a company, I could use my Admin schema to represent my employees. Then, I could add fields to my Admin schema for things hourly rate, home address and benefits (other roles wouldn't have that type of data). Then I could use AdminGroups like departments (ex: Sales, Support, Manager). Now I can create permissions tied to AdminGroups and change the user experience based on that. Simply adding and removing a user's group memberships automatically changes their access permissions.
+
+__Can I use groups with Accounts?__ Sure. Your project might benefit by extending Accounts with an AccountGroup schema (and permissions). For example, if I built a message board or wiki and I wanted some Accounts to moderate other Accounts or change site content... groups would be the perfect solution. It would be a huge overkill to create a new roll (and schema) for a Moderator, which is like an Account in every way, only differing by a permission.
+
+__
 
 ### Use the Force
 
