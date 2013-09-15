@@ -28,7 +28,9 @@ __Can I have more than two roles?__ Yes.
 
 ### Adding a New Role
 
-Let's say that we wanted to create a new role in our system for our Affiliates. Here are the steps to extend the system for a new role.
+Let's say that we wanted to create a new role in our system for our Affiliates. Of course this assumes that we want Affiliates to login and have a custom experience unlike Accounts or Admins. 
+
+Here are the steps to extend the system for a new role.
 
 #### Step 1
 
