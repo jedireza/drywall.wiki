@@ -162,8 +162,6 @@ Roles should be unique enough to deserve their own schema. For example, if I'm a
 
 __Can I use groups with Accounts?__ Sure. Your project might benefit by extending Accounts with an AccountGroup schema (and permissions). For example, if I built a message board or wiki and I wanted some Accounts to moderate other Accounts or change site content... groups would be the perfect solution. It would be a huge overkill to create a new roll (and schema) for a Moderator, which is like an Account in every way, only differing by a permission.
 
-__
-
 ### Use the Force
 
 I hope this was helpful. If you have questions or think this page should be expanded please contribute by opening an issue or updating this page.
