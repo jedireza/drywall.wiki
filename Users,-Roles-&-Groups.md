@@ -1,8 +1,9 @@
-This goal of this page is to explain the connection between users and their roles. To best understand these concepts see these schema files from the project:
+The goal of this page is to explain the connection between users, roles and groups. To best understand these concepts see these schema files from the project:
 
  - `/schema/User.js`
  - `/schema/Account.js`
  - `/schema/Admin.js`
+ - `/schema/AdminGroup.js`
 
 ### Users
 
