@@ -131,7 +131,7 @@ exports.sendMessage = function(req, res){
 
 Note: we're not using the "rendering" features of `npm/re-captcha`. This is because we're using client side templating via underscore. We're primarily using it for the "verification" feature.
 
-Now we're going to update our Jade template to include Google's reCAPTCHA ajax script, pull in our public API key and add other needed markup.
+Now we're going to update our Jade template `/views/contact/index.jade` to include Google's reCAPTCHA ajax script, pull in our public API key and add other needed markup.
 
 ```js
 extends ../../layouts/default
@@ -198,7 +198,7 @@ block body
 
 ### Step #4 On the Client Side
 
-On the client side we add the `Recaptcha` variable to the jsHint comment at the top so the linter doesn't cry. We also update the render function for the form view to generate the reCAPTCHA widget only if the `success` variable is false. And finally in the `contact` method of the view we're going to include the challenge and response variables from the reCAPTCHA widget so they can be validated on the server.
+On the client side `/public/views/contact/index.js` we add the `Recaptcha` variable to the jsHint comment at the top so the linter doesn't cry. We also update the render function for the form view to generate the reCAPTCHA widget only if the `success` variable is false. And finally in the `contact` method of the view we're going to include the challenge and response variables from the reCAPTCHA widget so they can be validated on the server.
 
 ```js
 /* global app:true, Recaptcha:false */
