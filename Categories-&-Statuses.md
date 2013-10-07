@@ -1,4 +1,4 @@
-This goal of this page is to explain the reasons and potential use cases behind the `Status` and `Category` collections. To best understand these concepts see these schema files from the project:
+The goal of this page is to explain the reasons and potential use cases behind the `Status` and `Category` collections. To best understand these concepts see these schema files from the project:
 
  - `/schema/Category.js`
  - `/schema/Status.js`
