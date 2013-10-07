@@ -1,4 +1,4 @@
-This goal of this page is to explain the steps you can take to integrate Google's `reCAPTCHA` service using the `npm/re-captcha` module.
+The goal of this page is to explain the steps you can take to integrate Google's `reCAPTCHA` service using the `npm/re-captcha` module.
 
 #### Google's reCAPTCHA Service:
 
