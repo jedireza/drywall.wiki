@@ -38,3 +38,20 @@ Jade automatically escapes values for you. `p= 'This code is' + ' <escaped>!'` b
 
 Underscore.js templates render escaped values using `<%- value %>`. You can render unescaped values using a slight modification `<%= value %>`.
 
+At first, we thought the only changes needed were to go and modify our templates and use the escaped syntax for displaying generic data. We were almost right.
+
+### Bootstrapping Data for Models & Collections
+
+Drywall uses Backbone.js on the client to handle the models and views. You can load data into a model by making an Ajax request to the server or by already having the data ready.
+
+ > __Loading Bootstrapped Models__
+
+ > When your app first loads, it's common to have a set of initial models that you know you're going to need, in order to render the page. Instead of firing an extra AJAX request to fetch them, a nicer pattern is to have their data already bootstrapped into the page.
+
+ > ...
+
+ > You have to escape </ within the JSON string, to prevent javascript injection attacks.
+
+Source: http://backbonejs.org/#FAQ-bootstrap
+
+So when we embed our data into the page we need to escape it too. That's where JavaScript's `escape` and `unescape` come in.
