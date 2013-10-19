@@ -13,3 +13,19 @@ Luckily there are great people dedicating their time to create communities like 
  > Our mission is to make software security visible, so that individuals and organizations worldwide can make informed decisions about true software security risks.
 
 Relevant Reading: [XSS Filter Evasion Cheat Sheet](https://www.owasp.org/index.php/XSS_Filter_Evasion_Cheat_Sheet)
+
+### Should we filter data on the way in or on the way out?
+
+The short answer: it depends.
+
+We found [an answer on StackOverflow](http://stackoverflow.com/a/4419541/1410672) and this part stuck with us:
+
+> You're not supposed to filter input in order to protect HTML output. It will not work or will work by needlessly malforming the data. You're supposed to HTML-escape text in HTML output.
+
+##### Speciality Data
+
+With some data, like usernames and emails, Drywall (by default) is pretty strict on what is considered valid. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data.
+
+##### Generic Data
+
+There is a lot of other data however that we loosely validate or don't validate at all (like the names of things). So that's where it's more likely that a user could inject something nasty. We like keeping things simple, so littering our code with validation logic or sanitization functions didn't seem like the best fit. For this kind of data we opted to filter on the way out.
