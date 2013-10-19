@@ -29,3 +29,11 @@ With some data, like usernames and emails, Drywall (by default) is pretty strict
 ##### Generic Data
 
 There is a lot of other data however that we loosely validate (like the names of things) or don't validate at all (like notes). So that's where it's more likely that a user could inject something nasty. We like keeping things simple, so littering our code with validation logic or sanitization functions didn't seem like the best fit. For this kind of data we opted to filter on the way out.
+
+### Escaping Special Characters
+
+As you probably already know, Drywall uses Jade templates for server-side templates and Underscore.js templates for client side templates. Both provide ways to render escaped and unescaped code.
+
+Jade automatically escapes values for you. `p= 'This code is' + ' <escaped>!'` becomes `<p>This code is &lt;escaped&gt;!</p>`. You can use the `!=` modifier to render unescaped values. `p!= 'This code is <strong>not</strong> escaped!'` becomes `<p>This code is <strong>not</strong> escaped!</p>`.
+
+Underscore.js templates renderer escaped values using `<%- value %>` and unescaped values using a slight modification `<%= value %>`.
