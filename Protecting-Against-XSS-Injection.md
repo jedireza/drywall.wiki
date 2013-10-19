@@ -38,7 +38,7 @@ Jade automatically escapes values for you. `p= 'This code is' + ' <escaped>!'` b
 
 Underscore.js templates render escaped values using `<%- value %>`. You can render unescaped values using a slight modification `<%= value %>`.
 
-At first, we thought the only changes needed were to go and modify our templates and use the escaped syntax for displaying generic data. We were almost right.
+At first, we thought the only changes that we needed to make were to go and modify our templates and use the escaped syntax for displaying generic data. We were almost right.
 
 ### Bootstrapping Data for Models & Collections
 
