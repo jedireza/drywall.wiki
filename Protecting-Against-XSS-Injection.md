@@ -96,7 +96,7 @@ res.render('admin/categories/index', { data: { results: escape(JSON.stringify(re
 ...
 ```
 
-And check this out, when we our views make XHR requests for more and/or updated data we don't need to escape since it isn't being put inside of HTML and is transferred with the `application/json` content type. We just send it raw like so:
+And check this out, when we our views make Ajax requests for more and/or updated data we don't need to escape since it isn't being put inside of HTML and is transferred with the `application/json` content type. We just send it raw like so:
 
 ```js
 ...
