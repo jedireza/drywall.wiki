@@ -42,7 +42,9 @@ At first, we thought the only changes that we needed to make were to go and modi
 
 ### Bootstrapping Data for Models & Collections
 
-Drywall uses Backbone.js on the client to handle the models and views. You can load data into a model by making an Ajax request to the server or by already having the data ready.
+Drywall uses Backbone.js on the client to handle the models and views. You can load data into a model by making an Ajax request to the server or by already having the data ready. When you load your page with the first batch of data it's called "bootstrapping".
+
+The Backbone.js website talks about this:
 
  > __Loading Bootstrapped Models__
 
