@@ -108,7 +108,7 @@ res.send(results);
 
 ##### Unescaping on the Client
 
-Now on the client, in our `initialize` view method, we need to unescape the bootstrapped data before parsing it as JSON like so:
+Now on the client, in our view's `initialize` method, we need to unescape the bootstrapped data before parsing it as JSON like so:
 
 ```js
 ...
