@@ -24,7 +24,7 @@ We found [an answer on StackOverflow](http://stackoverflow.com/a/4419541/1410672
 
 ##### Speciality Data
 
-With some data, like usernames and emails, we are strict on what is considered valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data. Obviously we're already sanitizing this data on the way in. __So we are more relaxed when we render this kind of data.__
+With some data, like usernames and emails, we are strict on what is considered valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data. __Obviously we're sanitizing this data on the way in__ and are more relaxed when rendering this kind of data.
 
 ##### Generic Data
 
