@@ -90,7 +90,7 @@ Source: https://developer.mozilla.org/en-US/docs/Web/API/window.unescape
 
 ##### Escaping on the Server
 
-So when we want to load data bootstrapped data into our template we just `escape` our JSONified data like so:
+So when we want to load bootstrapped data into our template we just `escape` our JSONified data like so:
 
 ```js
 ...
