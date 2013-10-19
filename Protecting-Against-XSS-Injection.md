@@ -32,7 +32,7 @@ There is a lot of other data however that we loosely validate (like the names of
 
 ### Escaping HTML in Templates
 
-Drywall uses Jade templates for server-side templates and Underscore.js templates for client side templates. Both provide ways to render escaped and unescaped code.
+Drywall uses Jade templates at the server and Underscore.js templates at the client. Both provide ways to render escaped and unescaped code.
 
 Jade automatically escapes values for you. `p= 'This code is' + ' <escaped>!'` becomes `<p>This code is &lt;escaped&gt;!</p>`. You can use the `!=` modifier to render unescaped values. `p!= 'This code is <strong>not</strong> escaped!'` becomes `<p>This code is <strong>not</strong> escaped!</p>`.
 
