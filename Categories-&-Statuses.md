@@ -16,7 +16,7 @@ __When should I break away from these generic collections?__ Whenever you need t
 
 By default, you can find statuses implemented in the Admin for Accounts (`/admin/accounts/`). Statuses help us keep track of a document's current state, who changed the state and when. Documents can also be extended to use the `StatusLog` schema to support logging. Logging helps us see the history of Status changes over time.
 
-__Note:__ `StatusLog` is a just a schema definition. It doesn't reference an actual mongo collection. We actually store the log data on other records. You'll see this used for in the `/schema/Account.js` schema where`StatusLog` is an array of nested documents.
+__Note:__ `StatusLog` is a just a schema definition. It doesn't reference an actual mongo collection. We  store the log data on other records. You'll see this used for in the `/schema/Account.js` schema where`StatusLog` is an array of nested documents.
 
 ```js
 ...
