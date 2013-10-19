@@ -24,7 +24,7 @@ We found [an answer on StackOverflow](http://stackoverflow.com/a/4419541/1410672
 
 ##### Speciality Data
 
-With some data, like usernames and emails, Drywall (by default) is pretty strict on what is considers valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data. So we are more relaxed when we render those things.
+With some data, like usernames and emails, we are strict on what is considered valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data. So we are more relaxed when we render those things.
 
 ##### Generic Data
 
