@@ -24,8 +24,8 @@ We found [an answer on StackOverflow](http://stackoverflow.com/a/4419541/1410672
 
 ##### Speciality Data
 
-With some data, like usernames and emails, Drywall (by default) is pretty strict on what is considers valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data.
+With some data, like usernames and emails, Drywall (by default) is pretty strict on what is considers valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data. So we are more relaxed when we render those things.
 
 ##### Generic Data
 
-There is a lot of other data however that we loosely validate or don't validate at all (like the names of things). So that's where it's more likely that a user could inject something nasty. We like keeping things simple, so littering our code with validation logic or sanitization functions didn't seem like the best fit. For this kind of data we opted to filter on the way out.
+There is a lot of other data however that we loosely validate (like the names of things) or don't validate at all (like notes). So that's where it's more likely that a user could inject something nasty. We like keeping things simple, so littering our code with validation logic or sanitization functions didn't seem like the best fit. For this kind of data we opted to filter on the way out.
