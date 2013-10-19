@@ -54,4 +54,66 @@ Drywall uses Backbone.js on the client to handle the models and views. You can l
 
 Source: http://backbonejs.org/#FAQ-bootstrap
 
-So when we embed our data into the page we need to escape it too. That's where JavaScript's `escape` and `unescape` come in.
+So when we embed data into the page to be "bootstrapped" we need to escape it. If we don't and a user throws a `</script>` tag into a record, that makes the markup invalid and our page won't work as expected.
+
+### Escaping & Unescaping Data with JavaScript
+
+Our goal is to simply HTML encode our data. HTML encoding means we need to convert certain characters into their friendly versions:
+
+| HTML Character | Encoded Version |
+| -------------- | --------------- |
+| `&`            | `&amp;`         |
+| `"`            | `&quot;`        |
+| `'`            | `&#39;`         |
+| `<`            | `&lt;`          |
+| `>`            | `&gt;`          |
+
+However JavaScript doesn't have a cross-platform encoder/decoder built in. There are [techniques that work in the browser](http://stackoverflow.com/a/1219983/1410672) and [functions we can make](http://stackoverflow.com/a/7124052/1410672) to help with this on the server.
+
+Luckily for us JavaScript does have `escape` and `unescape` functions built in, and they work in the browser and on the server. They don't just do HTML encoding though. 
+
+__`escpape`__
+
+ > Encodes a string, replacing all characters except for ASCII digits, lower and upper case letters, and the characters * + - . / @ _ with a hexadecimal escape sequence.
+
+Source: https://developer.mozilla.org/en-US/docs/Web/API/Window.escape
+
+__`unescpape`__
+
+ > Decodes a value that has been encoded in hexadecimal (e.g., a cookie) including characters not escaped by window.escape.
+
+Source: https://developer.mozilla.org/en-US/docs/Web/API/window.unescape
+
+### How We're Doing It
+
+##### Escaping on the Server
+
+So when we want to load data bootstrapped data into our template we just `escape` our JSONified data like so:
+
+```js
+...
+res.render('admin/categories/index', { data: { results: escape(JSON.stringify(results)) } });
+...
+```
+
+And check this out, when we our views make XHR requests for more and/or updated data we don't need to escape since it isn't being put inside of HTML and is transferred with the `application/json` content type. We just send it raw like so:
+
+```js
+...
+res.send(results);
+...
+```
+
+##### Unescaping on the Client
+
+Now on the client, in our `initialize` view method, we need to unescape the bootstrapped data before parsing it as JSON like so:
+
+```js
+...
+this.results = JSON.parse( unescape($('#data-results').html()) );
+...
+```
+
+### Use the Force
+
+I hope this was helpful. If you have questions or think this page should be expanded please contribute by opening an issue or updating this page.
