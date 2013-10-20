@@ -5,7 +5,7 @@ The goal of this page is to explain how the `Admin` and `AdminGroup` permission 
 
 ### Group Memberships
 
-Administrators can be members of zero or many Admin Groups. You can change an Administrator's group memberships by going to their details page `/admin/administrators/:id/`.
+Admins can be members of zero or many Admin Groups. You can change an Admin's group memberships by going to their details page `/admin/administrators/:id/`.
 
 ### Permitting Based on Membership
 
