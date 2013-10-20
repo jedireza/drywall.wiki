@@ -105,6 +105,34 @@ exports = module.exports = function(app) {
 
 It's important to realize that sockets are *event* based, not *path* based like URLs. It is however easy to think about compartments of functionality in terms of file paths. And without Socket.IO, that's how our Drywall app is already structured (think about our express routes).
 
+### Step #5 Create our Server-Side Event Logic
+
+Create the file `/events/about/index.js` with the following code:
+
+```js
+'use strict';
+
+exports.join = function(app, socket){
+  return function() {
+    socket.visitor = 'guest';
+    if (socket.handshake.user) {
+      socket.visitor = socket.handshake.user.username;
+    }
+    
+    socket.join('/about/');
+    socket.broadcast.to('/about/').emit('/about/#newUser', socket.visitor);
+  };
+};
+
+exports.send = function(app, socket){
+  return function(message) {
+    socket.broadcast.to('/about/').emit('/about/#incoming', socket.visitor, message);
+  };
+};
+```
+
+It's worth noting that we're putting this code in the `/events/` directory and not the `/views/` directory. These are not views, they don't render any templates and they shouldn't cloud that part of our app logic.
+
 ### Use the Force
 
 I hope this was helpful. If you have questions or think this page should be expanded please contribute by opening an issue or updating this page.
