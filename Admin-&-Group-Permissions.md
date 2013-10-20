@@ -9,7 +9,7 @@ Admins can be members of zero or many Admin Groups. You can change an Admin's gr
 
 ### Permitting Based on Membership
 
-The method `isMemberOf(groupId)` is available to you during request logic. You can use this to check if a member is a member of a group like so:
+The instance method `Admin#isMemberOf(groupId)` is available to you during request logic. You can use this to check if a member is a member of a group like so:
 
 ```js
 if (req.user.roles.admin.isMemberOf('root')) {
