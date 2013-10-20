@@ -88,11 +88,22 @@ passport.serializeUser(function(user, done) {
 ...
 ```
 
+From here, we're going to create a super simple chat room feature on the `/about/` page of Drywall.
+
 ### Step #4 Create our new `/sockets.js` Router
 
-It's important to realize that sockets are *event* based, not *path* based like URLs. It is however easy to think of functionality in terms of file paths. And without Socket.IO, that's how our Drywall app is already structured (think routes).
+```js
+'use strict';
 
-\*WIP\*
+exports = module.exports = function(app) {
+  app.io.sockets.on('connection', function(socket) {
+    socket.on('/about/#join', require('./events/about/index').join(app, socket));
+    socket.on('/about/#send', require('./events/about/index').send(app, socket));
+  });
+};
+```
+
+It's important to realize that sockets are *event* based, not *path* based like URLs. It is however easy to think of functionality in terms of file paths. And without Socket.IO, that's how our Drywall app is already structured (think about our express routes).
 
 ### Use the Force
 
