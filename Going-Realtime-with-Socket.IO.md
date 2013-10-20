@@ -24,7 +24,7 @@ $ npm install passport.socketio --save
 
 ### Step #2 Update our `/app.js` File
 
-Right after we created our express app and web server, we connect Socket.IO.
+Right after we create our express app and web server, we connect Socket.IO.
 
 ```js
 ...
