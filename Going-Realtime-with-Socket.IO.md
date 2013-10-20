@@ -135,7 +135,7 @@ Thanks to the `npm/passport.socketio` module we setup eariler, we can use `socke
 
 It's worth noting that we're putting this code in the `/events/` directory and not the `/views/` directory. These are not views, they don't render any templates and they shouldn't cloud that part of our app logic.
 
-\*WIP\* - this page is under construction
+### \*WIP\* - this page is under construction
 
 ### Use the Force
 
