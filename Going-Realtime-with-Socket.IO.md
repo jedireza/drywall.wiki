@@ -200,6 +200,8 @@ var socket;
 
 ##### Update `/views/about/index.jade`
 
+We're simply including `/socket.io/socket.io.js` and our new `/views/about/index.min.js` script to the `feet` block and adding some markup for the chat form.
+
 ```js
 extends ../../layouts/default
 
@@ -251,7 +253,18 @@ block body
             button.btn.btn-primary.btn-chat Send
 ```
 
-### \*WIP\* - this page is under construction
+##### Update `/public/views/about/index.less`
+
+Add styles for the `#chatBox` element.
+
+```less
+...
+#chatBox {
+  height: 250px;
+  text-align: left;
+  overflow: scroll;
+}
+```
 
 ### Use the Force
 
