@@ -92,7 +92,7 @@ passport.serializeUser(function(user, done) {
 
 It's important to realize that sockets are *event* based, not *path* based like URLs. It is however easy to think of functionality in terms of file paths. And without Socket.IO, that's how our Drywall app is already structured (think routes).
 
-*WIP*
+\*WIP\*
 
 ### Use the Force
 
