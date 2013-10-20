@@ -44,7 +44,7 @@ As you can see, these are just simple lists of permission names and true/false v
 
 The instance method `Admin#hasPermissionTo(something)` is available to you during request logic. You can use this to check if a member is permitted to do something by permission name. 
 
-We first check if any of the Admin's group memberships permit this and then we check if that user has a specific rule set for the permission. This allows us to define granular permission at the user level that override the group's permission (in either direction, true or false).
+We first check if any of the Admin's group memberships permit this and then we check if that Admin has a specific rule set for the permission. This allows us to define granular permission at the Admin level that override the group's permission (in either direction, true or false).
 
 ```js
 if (req.user.roles.admin.hasPermissionTo('DELETE_NOTES')) {
@@ -55,7 +55,7 @@ else {
 }
 ```
 
-Example: Let's say we have an Admin Group called `Support` and we let everyone in that group delete notes. If we have an Admin that we want to be in that group, but we don't want them to delete notes, all we need to do is define the 'DELETE_NOTES' permission for them and set it to `false`. Or we can grant permission to specific users without needing to add them to an entire group.
+Example: Let's say we have an Admin Group called `Support` and we let everyone in that group delete notes. If we have an Admin that we want to be in that group, but we don't want them to delete notes, all we need to do is define the 'DELETE_NOTES' permission for them and set it to `false`. Or we can grant permission to specific Admins without needing to add them to an entire group.
 
 ### Related Reading
 
