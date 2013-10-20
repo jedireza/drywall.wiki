@@ -1,4 +1,4 @@
-The goal of this page is to explain how to explain how the `Admin` and `AdminGroup` permission features were created and how you can use them to restrict access to entire areas of your website and/or certain functionality of a page or resource. To best understand these concepts see these schema files from the project:
+The goal of this page is to explain how the `Admin` and `AdminGroup` permission features were created and how you can use them to restrict access to entire areas of your website and/or certain functionality of a page or resource. To best understand these concepts see these schema files from the project:
 
  - `/schema/Admin.js`
  - `/schema/AdminGroup.js`
