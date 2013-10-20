@@ -1,4 +1,4 @@
-The goal of this page is to explain how to add realtime functionality to your Drywall project. We'll be using the `npm/socket.io` and `npm/passport.socketio` modules. We are not Socket.IO experts by any stretch. There is surely room for improvement. We really want to demonstrate how to connect the dots in a Drywall app. If you have suggestions or feedback please let us know.
+The goal of this page is to explain how to add realtime functionality to your Drywall project. We'll be using the `npm/socket.io` and `npm/passport.socketio` modules. We are not Socket.IO experts by any stretch. There is surely room for improvement. We really want to demonstrate how to simply connect the dots in a Drywall app. If you have suggestions or feedback please let us know.
 
 #### npm/socket.io by LearnBoost:
 
