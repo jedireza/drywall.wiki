@@ -7,7 +7,7 @@ The goal of this page is to explain how the `Admin` and `AdminGroup` permission 
 
 Admins can be members of zero or many Admin Groups. You can change an Admin's group memberships by going to their details page `/admin/administrators/:id/`.
 
-### Permitting Based on Membership
+### Checking for Group Membership
 
 The instance method `Admin#isMemberOf(groupId)` is available to you during request logic. You can use this to check if a member is a member of a group like so:
 
@@ -40,9 +40,22 @@ permissions: [{ name: String, permit: Boolean }],
 
 As you can see, these are just simple lists of permission names and true/false values representing if that Admin or AdminGroup is permitted to use that permission.
 
+### Checking for Permission
 
+The instance method `Admin#hasPermissionTo(something)` is available to you during request logic. You can use this to check if a member is permitted to do something by permission name. 
 
-### \*WIP\* - this page is under construction
+We first check if any of the Admin's group memberships permit this and then we check if that user has a specific rule set for the permission. This allows us to define granular permission at the user level that override the group's permission (in either direction, true or false).
+
+```js
+if (req.user.roles.admin.hasPermissionTo('DELETE_NOTES')) {
+  //yes, you may delete notes
+}
+else {
+  //no, you may not delete notes
+}
+```
+
+Example: Let's say we have an Admin Group called `Support` and we let everyone in that group delete notes. If we have an Admin that we want to be in that group, but we don't want them to delete notes, all we need to do is define the 'DELETE_NOTES' permission for them and set it to `false`. Or we can grant permission to specific users without needing to add them to an entire group.
 
 ### Use the Force
 
