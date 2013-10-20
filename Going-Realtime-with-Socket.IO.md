@@ -103,7 +103,7 @@ exports = module.exports = function(app) {
 };
 ```
 
-It's important to realize that sockets are *event* based, not *path* based like URLs. It is however easy to think about compartments of functionality in terms of file paths. And without Socket.IO, that's how our Drywall app is already structured (think about our express routes).
+It's important to realize that sockets are *event* based, not *path* based like URLs. It is easy though, to think about compartments of functionality in terms of file paths. So don't confuse our naming convention for actual routes. You could have named the event `about-chat-join` instead of `/about/#join`.
 
 ### Step #5 Create the Server-Side Event Logic
 
