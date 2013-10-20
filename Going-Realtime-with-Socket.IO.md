@@ -120,7 +120,7 @@ exports.join = function(app, socket){
     }
     
     socket.join('/about/');
-    socket.broadcast.to('/about/').emit('/about/#newUser', socket.visitor);
+    socket.broadcast.to('/about/').emit('/about/#newVisitor', socket.visitor);
   };
 };
 
