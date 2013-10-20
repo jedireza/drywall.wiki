@@ -270,7 +270,7 @@ Add styles for the `#chatBox` element.
 
 If all went well your app should start without error and you'll see the chat components on the `/about/` page of your Drywall app. Immediately when you visit the page the `#chatBox` should have the text `you joined the chat room`. Now open another browser (or an incognito window) and you can have a little chat with yourself.
 
-In one browse, go login to the system and come back to the `/about/` page. When you send chat messages as the logged in user, other users on the `/about/` page will see your username instead of `guest`.
+In one browser, go login to the system and come back to the `/about/` page. When you send chat messages as the logged in user, other users on the `/about/` page will see your username instead of `guest`.
 
 ### Use the Force
 
