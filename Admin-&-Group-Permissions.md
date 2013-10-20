@@ -59,7 +59,7 @@ Example: Let's say we have an Admin Group called `Support` and we let everyone i
 
 ### Related Concept
 
-You should also familiarize yourself with the concepts of (Users, Roles & Groups)[https://github.com/jedireza/drywall/wiki/Users,-Roles-&-Groups].
+You should also familiarize yourself with the concepts of [Users, Roles & Groups](https://github.com/jedireza/drywall/wiki/Users,-Roles-&-Groups).
 
 ### Use the Force
 
