@@ -30,7 +30,7 @@ workflow.on('validate', function() {
 
 ### Permissions
 
-Both the `Admin` and the `AdminGroup` schemas have a field called `permissions`. These fields are both define like so:
+Both the `Admin` and the `AdminGroup` schemas have a field called `permissions`. These fields are both defined like so:
 
 ```js
 ...
