@@ -38,7 +38,7 @@ permissions: [{ name: String, permit: Boolean }],
 ...
 ```
 
-As you can see, these are just simple lists of permission names and true/false values representing if that Admin or AdminGroup is permitted to use that permission.
+As you can see, these are just simple lists of permission names and true/false values representing if that Admin or Admin Group is permitted to use that permission.
 
 ### Checking for Permission
 
