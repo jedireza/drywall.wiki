@@ -22,7 +22,7 @@ We found [an answer on StackOverflow](http://stackoverflow.com/a/4419541/1410672
 
 > You're not supposed to filter input in order to protect HTML output. It will not work or will work by needlessly malforming the data. You're supposed to HTML-escape text in HTML output.
 
-##### Speciality Data
+##### Special Data
 
 With some data, like usernames and emails, we are strict on what is considered valid. Special characters are not allowed in usernames or emails. So it's unlikely that an XSS vulnerability would be found in either of those pieces of data. __Obviously we're sanitizing on the way in__ and thus are more relaxed when rendering this kind of data.
 
