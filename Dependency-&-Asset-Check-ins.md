@@ -9,7 +9,8 @@ The Drywall project is a boilerplate, not a deployed application. So when we dev
 Unless you're contributing to Drywall itself, you probably should change your `.gitignore` file and remove the following lines:
 
 ```
-node_modules
+node_modules/*
+...
 *.min.js
 *.min.js.map
 *.min.css
