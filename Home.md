@@ -5,6 +5,13 @@
  - [Admin & Admin Group Permissions](https://github.com/jedireza/drywall/wiki/Admin-&-Admin-Group-Permissions)
  - [Configuring Social Sign Up & Sign In](https://github.com/jedireza/drywall/wiki/Configuring-Social-Sign-Up-&-Sign-In)
 
+### Deploying
+
+ - [Dependency & Asset Check-ins](https://github.com/jedireza/drywall/wiki/Dependency-&-Asset-Check-ins)
+ - Deploying to Heroku (coming soon)
+ - Deploying to Nodejitsu (coming soon)
+ - Deploying to Modulus (coming soon)
+
 ### Other Guides
 
  - [Using reCAPTCHA](https://github.com/jedireza/drywall/wiki/Using-reCAPTCHA)
