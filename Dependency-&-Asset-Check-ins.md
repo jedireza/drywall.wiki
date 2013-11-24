@@ -2,7 +2,7 @@ The goal of this page is to help shed light on the `.gitignore` file in Drywall 
 
 ### Overview
 
-The Drywall project is a boilerplate, not a deployed application. So when we develop for Drywall [the boilerplate code] we _ignore_ (don't check-in to git) the `config.js` file, the `node_modules` directory and the minified `css`/`js` assets.
+The Drywall project is a boilerplate, not a deployed application. So when we develop for Drywall [the boilerplate code] we _ignore_ (don't check-in to git) the `config.js` file, external `node_modules` and the minified `css`/`js` assets.
 
 ### Update Your `.gitignore`
 
