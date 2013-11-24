@@ -69,6 +69,32 @@ exports.oauth = {
 };
 ```
 
+### Advanced Technical Details
+
+Drywall uses [Passport](http://passportjs.org/) for it's authentication middleware. Drywall stores the JSON data from the oauth response when using the [Twitter](https://github.com/jaredhanson/passport-twitter/), [GitHub](https://github.com/jaredhanson/passport-github/) or [Facebook](https://github.com/jaredhanson/passport-facebook/) strategies. Specifically the `_json` property of the `profile` returned by Passport. 
+
+Jared (the creator of Passport) shared some insight into using the data we get back from the providers.
+
+ > Profile IDs should all be strings.  If there's any strategy that returns them as an integer, it should be patched to cast it to a string.
+
+ > On `_json`:
+
+ > This stores the raw response from the provider's user info endpoint.  To facilitate easier integration, Passport normalizes whatever is in that to the Portable Contacts schema, for the "public" profile object.  However, often there are many fields that don't map to that schema, which applications are still interested in.  In that case, apps are free to dig into the "raw" `_json` object.
+
+ > There are some caveats here:
+
+ > - Each `_json` object is going to be different depending on the provider (since there is no common standard).
+
+ > - If the provider doesn't serve JSON, there will be no `_json` object.  In this case there will be an `_xml` or some such that corresponds to the response format.
+
+ > - The strategy makes no API guarantees as to the structure of the JSON object.  For example, if provider X kills API v1 in favor of API v2, the strategy could suddenly place V2-formatted objects in `_json` in a patch release.
+
+ > So basically, use `_json` with caution, and track any API change notices issued by the provider.  For interop, strategies should be patched to increase normalization to PoCo, for any fields that are not currently being mapped.
+
+https://github.com/jedireza/drywall/issues/71#issuecomment-29147826
+
+So basically, in Drywall we're storing the whole profile from Twitter, GitHub and Facebook. It just so happens that all three of them use JSON formatted data. Like Jared mentioned, not all providers will have that type of data formatting. Also take note that the structure of the `_json` data could change. Out of the box Drywall is only using the `id` for the social profile the other data is being stored as convenience.
+
 ### Use the Force
 
 I hope this was helpful. If you have questions or think this page should be expanded please contribute by opening an issue or updating this page.
