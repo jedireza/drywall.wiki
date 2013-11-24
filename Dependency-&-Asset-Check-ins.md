@@ -6,18 +6,9 @@ The Drywall project is a boilerplate, not a deployed application. So when we dev
 
 ### Update Your `.gitignore`
 
-Unless you're contributing to Drywall itself, you probably should change your `.gitignore` file and remove the following lines:
+Unless you're contributing to Drywall itself, you should clear your `.gitignore` file. Start with an empty slate and only ignore stuff necessary for your project.
 
-```
-node_modules/*
-...
-*.min.js
-*.min.js.map
-*.min.css
-/config.js
-```
-
-Be sure to commit those to your code base. This stuff is part of your app now. Also, it will make your deployments faster/better/stronger.
+Be sure to commit dependencies and minified public assets to your code base. This stuff is part of your app now. Also, it will make your deployments faster/better/stronger.
 
 ### Why Should I Check-in These Files?
 
