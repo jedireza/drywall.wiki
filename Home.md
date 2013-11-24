@@ -10,3 +10,4 @@
  - [Using reCAPTCHA](https://github.com/jedireza/drywall/wiki/Using-reCAPTCHA)
  - [Protecting Against XSS Injection](https://github.com/jedireza/drywall/wiki/Protecting-Against-XSS-Injection)
  - [Going Realtime with Socket.IO](https://github.com/jedireza/drywall/wiki/Going-Realtime-with-Socket.IO)
+ - [Added Email Verification with Social Sign Up](https://github.com/jedireza/drywall/wiki/Added-Email-Verification-with-Social-Sign-Up)
