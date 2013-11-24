@@ -1,6 +1,6 @@
 There is an app config setting `app.set('require-account-verification', true|false);` that when set to `true` requires users to verify their email addresses before they are granted access to `/account/`. By default, even if you have the `require-account-verification` set to `true` and a user signs up using a social profile like Twitter, GitHub or Facebook, we skip email address verification. Using a social profile is a type of verification on it's own.
 
-Our GitHub friend @gebrits thought it would good for his project such that when a user signs up with a social provider and uses a different email address than the social account provided, that the email address should be verified. He was nice enough to share his code for this feature. It's also a great example of how easy it is to customize your system.
+Our GitHub friend @gebrits thought it would be good for his project such that when a user signs up with a social provider and uses a different email address than the social account provided, that the email address should be verified. He was nice enough to share his code for this feature. It's also a great example of how easy it is to customize your system.
 
 ### Step 1
 
