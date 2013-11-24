@@ -73,7 +73,7 @@ workflow.on('createAccount', function() {
 });
 ```
 
-And that's it. Now the built account email verification will only kick-in if the user supplies an email that wasn't confirmed by their social profile.
+And that's it. Now the built-in account email verification will only kick-in if the user supplies an email that wasn't confirmed by their social profile.
 
 ### Use the Force
 
