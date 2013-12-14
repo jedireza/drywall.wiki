@@ -24,6 +24,7 @@ https://npmjs.org/doc/faq.html#Should-I-check-my-node_modules-folder-into-git
 
  - Checkout Mikeal Rogers' post on the subject; [node_modules in git](http://www.futurealoof.com/posts/nodemodules-in-git.html)
  - On Stack Overflow; [Should I check in node_modules to git when creating a node.js app on Heroku?](http://stackoverflow.com/a/11460324)
+ - Addy Osmani's post; [Checking in front-end dependencies](http://addyosmani.com/blog/checking-in-front-end-dependencies/)
 
 ### Use the Force
 
