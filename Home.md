@@ -3,8 +3,8 @@
  - [Categories & Statuses](https://github.com/jedireza/drywall/wiki/Categories-&-Statuses)
  - [Users, Roles & Groups](https://github.com/jedireza/drywall/wiki/Users,-Roles-&-Groups)
  - [Admin & Admin Group Permissions](https://github.com/jedireza/drywall/wiki/Admin-&-Admin-Group-Permissions)
- - [Configuring Social Sign Up & Sign In](https://github.com/jedireza/drywall/wiki/Configuring-Social-Sign-Up-&-Sign-In)
  - [The Workflow EventEmitter](https://github.com/jedireza/drywall/wiki/The-Workflow-EventEmitter)
+ - [Configuring Social Sign Up & Sign In](https://github.com/jedireza/drywall/wiki/Configuring-Social-Sign-Up-&-Sign-In)
 
 ### Deploying
 
