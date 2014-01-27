@@ -8,19 +8,20 @@
 ## Install DryWall on Heroku
 
 * __open terminal__
- * git clone https://github.com/jedireza/drywall.git
- * cd drywall
- * rm .gitignore
- * heroku login
- * heroku create
- * heroku addons:add mongolab
- * echo 'web: node app.js' > Procfile
- * npm install
- * npm install grunt-cli -g
- * npm install bower -g
- * bower install
- * grunt
- * mv config.example.js config.js
- * git add .
- * git commit -am "init"
- * git push heroku master
+  * git clone https://github.com/jedireza/drywall.git
+  * cd drywall
+  * rm .gitignore
+  * heroku login
+  * heroku create
+  * heroku addons:add mongolab
+  * echo 'web: node app.js' > Procfile
+  * npm install
+  * npm install grunt-cli -g
+  * npm install bower -g
+  * bower install
+  * mv config.example.js config.js
+  * git add . -A
+  * git commit -am "init"
+  * grunt
+    * Ctr-C the grunt run
+  * git push heroku master
