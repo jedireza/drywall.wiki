@@ -12,6 +12,7 @@
  * cd drywall
  * rm .gitignore
  * heroku login
+ * heroku create
  * heroku addons:add mongolab
  * echo 'web: node app.js' > Procfile
  * npm install
@@ -22,5 +23,4 @@
  * mv config.example.js config.js
  * git add .
  * git commit -am "init"
- * heroku create
  * git push heroku master
