@@ -5,7 +5,7 @@
 * Create Heroku account
 * Install Heroku toolbelt https://toolbelt.heroku.com/
 
-## Install DryWall on Heroku
+## Install on Heroku
 
 * __open terminal__
   * git clone https://github.com/jedireza/drywall.git
