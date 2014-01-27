@@ -13,11 +13,7 @@
  * rm .gitignore
  * heroku login
  * heroku addons:add mongolab
- * vi Procfile
-
-Procfile content:
-`web: node app.js`
-
+ * echo 'web: node app.js' > Procfile
  * npm install
  * npm install grunt-cli -g
  * npm install bower -g
