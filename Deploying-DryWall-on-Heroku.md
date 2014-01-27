@@ -23,5 +23,5 @@
   * git add . -A
   * git commit -am "init"
   * grunt
-    * Ctr-C the grunt run
+    * Ctr-C the grunt run after it tries to start node.js (so we have all files generated for heroku)
   * git push heroku master
