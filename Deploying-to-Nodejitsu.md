@@ -1,6 +1,6 @@
 > The following guide has been tested on Mac OS 10.9
 
-### 1. Create an account at [Nodejitsu](www.nodejitsu.com)
+### 1. Create an account at [Nodejitsu](http://www.nodejitsu.com)
 
 ---
 
