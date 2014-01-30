@@ -9,8 +9,8 @@
 ### Deploying
 
  - [Dependency & Asset Check-ins](https://github.com/jedireza/drywall/wiki/Dependency-&-Asset-Check-ins)
- - [[Deploying on Heroku]]
- - [Deploying to Nodejitsu](https://github.com/jedireza/drywall/wiki/Deploying-to-Nodejitsu)
+ - [[Deploying to Heroku]]
+ - [[Deploying to Nodejitsu]]
  - Deploying to Modulus (coming soon)
 
 ### Other Guides
