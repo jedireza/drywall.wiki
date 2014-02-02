@@ -21,12 +21,55 @@ mv ./config.example.js ./config.js
 touch .npmignore
 jitsu login
 ```
-Enter user credentials to authenticate your terminal. Then open up the package.json file in your text editor, and add the properties after devDependencies. The `'domains` property is optional. Use it if you want to transfer a domain you already own over to nodejitsu. Your subdomain will be used by nodejitsu to host your project (ex: http://yourjitsudomain.jit.su). The `'name'` and `'version'` properties will be used by nodejitsu to name and version your site/application
+Enter user credentials to authenticate your terminal.
+
+Open up the package.json file in your text editor, and follow the comments below.
 
 ``` js
-  "subdomain": "yourjitsudomain",
-  "domains": [
-    "www.yoursitedomain.org",
+{
+  "name": "yourprojectname", //enter name of your project
+  "version": "0.6.0-14",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "async": "0.2.x",
+    "connect-mongo": "0.4.x",
+    "emailjs": "0.3.x",
+    "express": "3.4.x",
+    "jade": "1.1.x",
+    "mongoose": "3.8.x",
+    "passport": "0.2.x",
+    "passport-local": "0.1.x",
+    "passport-oauth": "1.0.x",
+    "passport-facebook": "1.0.x",
+    "passport-github": "0.1.x",
+    "passport-twitter": "1.0.x",
+    "helmet": "0.1.x",
+    "bcrypt": "0.7.x"
+  },
+  "devDependencies": {
+    "grunt": "~0.4.1",
+    "grunt-contrib-uglify": "~0.3.1",
+    "grunt-contrib-jshint": "~0.8.0",
+    "grunt-contrib-clean": "~0.5.0",
+    "grunt-contrib-watch": "~0.5.3",
+    "grunt-contrib-less": "~0.9.0",
+    "grunt-concurrent": "~0.4.1",
+    "grunt-nodemon": "~0.2.0",
+    "grunt-newer": "~0.6.0",
+    "grunt-contrib-copy": "~0.5.0"
+  },
+// add the following properties below
+  "bundledDependencies":[
+  "drywall-sendmail",
+  "drywall-slugify",
+  "drywall-workflow"
+  ],
+  "subdomain": "yoursubdomain", //will be hosted as yoursubdomain.jit.su
+  "domains": [ //optional domains that you own for DNS configuration
+    "www.yourdomain.org",
     "yourdomain.org"
   ],
   "engines": {
@@ -34,24 +77,6 @@ Enter user credentials to authenticate your terminal. Then open up the package.j
     "npm": "*"
   }
 }
-```
-
-Nodejitsu uses NPM and the package.json file to install the dependencies on their servers. Drywall has a few custom node modules inside the node_modules folder, which will not install this way. So, run the following commands in your shell to move the custom dependencies from the 'node_modules' folder into a newly created 'modules' folder.
-
-``` bash
-mkdir modules
-mv node_modules/drywall-sendmail ./modules/
-mv node_modules/drywall-slugify ./modules/
-mv node_modules/drywall-workflow ./modules/
-```
-
-Now indicate these changes in the app.js file approximately around line 117. They should now look like this.
-
-```js
-app.utility.sendmail = require('./modules/drywall-sendmail');
-app.utility.slugify = require('./modules/drywall-slugify');
-app.utility.workflow = require('./modules/drywall-workflow');
-```
 
 ---
 
@@ -64,7 +89,7 @@ app.utility.workflow = require('./modules/drywall-workflow');
 * On line 5, change `'localhost/drywall'` to the URI of your remote mongodb. It should look something like this:
 
 ``` js
-uri: process.env.MONGOLAB_URI || process.env.MONGOHQ_URL || 'mongodb://<dbuser>:<dbpassword>@<database>.<mongohost.com>:<port>/drywall'
+uri: process.env.MONGOLAB_URI || process.env.MONGOHQ_URL || 'mongodb://<dbuser>:<dbpassword>@<database>.<mongohost.com>:<port>/<dbname>'
 ```
 
 ---
@@ -77,4 +102,4 @@ Now your project is ready to deploy. In your shell, type:
 jitsu deploy
 ```
 
-To set up root access to your database, use instructions provided by your database host to access your database remotely, and run the same commands given in the drywall `readme.md`.
+To set up admin privileges to your database, use instructions provided by your database host to access your database remotely, and run the same commands given in the drywall `readme.md`.
