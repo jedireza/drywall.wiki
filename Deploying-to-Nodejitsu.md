@@ -23,7 +23,7 @@ jitsu login
 ```
 Enter user credentials to authenticate your terminal.
 
-Open up the package.json file in your text editor, and follow the comments below.
+Open up the package.json file in your text editor. It should look similar to what is shown below. Follow the comments.
 
 ``` js
 {
