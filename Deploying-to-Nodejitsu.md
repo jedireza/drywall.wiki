@@ -63,9 +63,9 @@ Open up the package.json file in your text editor. It should look similar to wha
   },
 // add the following properties below
   "bundledDependencies":[
-  "drywall-sendmail",
-  "drywall-slugify",
-  "drywall-workflow"
+    "drywall-sendmail",
+    "drywall-slugify",
+    "drywall-workflow"
   ],
   "subdomain": "yoursubdomain", //will be hosted as yoursubdomain.jit.su
   "domains": [ //optional domains that you own for DNS configuration
