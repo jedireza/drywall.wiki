@@ -77,7 +77,7 @@ Open up the package.json file in your text editor. It should look similar to wha
     "npm": "*"
   }
 }
-
+```
 ---
 
 ### 4. Configure a remote database
