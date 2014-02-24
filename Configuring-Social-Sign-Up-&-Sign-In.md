@@ -69,6 +69,30 @@ exports.oauth = {
 };
 ```
 
+### Google
+
+ 1. Go to `https://cloud.google.com/console/project` and login to your account
+ 2. Click the `Create Project` button
+ 3. Fill out the `Project Name`, `Project ID` and click the `Create` button
+ 4. Navigate to `APIs & auth` > `Credentials`
+ 5. Click on the `Create New Client ID` button
+ 6. Choose the `Web application` option
+ 7. For the `Authorized JavaScript origins` enter `http://127.0.0.1:3000/` for local development or when in production your actual domain
+ 8. For the `Authorized redirect URIs` you need to enter all the paths where your app will redirect back to. Out of the box you'll need: `http://127.0.0.1:3000/signup/google/callback/`, `http://127.0.0.1:3000/login/google/callback/` and `http://127.0.0.1:3000/account/settings/google/callback/`.
+
+Once your app is created you can get your `Client ID` and `Client Secret` which you'll need to copy to your `/config.js` file.
+
+```js
+...
+exports.oauth = {
+...
+  google: {
+    key: process.env.GOOGLE_OAUTH_KEY || 'XXXXXXXXXXXX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.apps.googleusercontent.com',
+    secret: process.env.GOOGLE_OAUTH_SECRET || 'XX_XXXXXXXXXXXXXXXXXXXXX'
+  },
+...
+};
+```
 ### Advanced Technical Details
 
 Drywall uses [Passport](http://passportjs.org/) for it's authentication middleware. Drywall stores the JSON data from the oauth response when using the [Twitter](https://github.com/jaredhanson/passport-twitter/), [GitHub](https://github.com/jaredhanson/passport-github/) or [Facebook](https://github.com/jaredhanson/passport-facebook/) strategies. Specifically the `_json` property of the `profile` returned by Passport. 
