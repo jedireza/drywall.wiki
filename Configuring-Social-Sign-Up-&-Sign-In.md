@@ -95,7 +95,7 @@ exports.oauth = {
 ```
 ### Advanced Technical Details
 
-Drywall uses [Passport](http://passportjs.org/) for it's authentication middleware. Drywall stores the JSON data from the oauth response when using the [Twitter](https://github.com/jaredhanson/passport-twitter/), [GitHub](https://github.com/jaredhanson/passport-github/) or [Facebook](https://github.com/jaredhanson/passport-facebook/) strategies. Specifically the `_json` property of the `profile` returned by Passport. 
+Drywall uses [Passport](http://passportjs.org/) for it's authentication middleware. Drywall stores the JSON data from the oauth response when using the [Twitter](https://github.com/jaredhanson/passport-twitter/), [GitHub](https://github.com/jaredhanson/passport-github/), [Facebook](https://github.com/jaredhanson/passport-facebook/) or [Google](https://github.com/jaredhanson/passport-google-oauth) strategies. Specifically the `_json` property of the `profile` returned by Passport. 
 
 Jared (the creator of Passport) shared some insight into using the data we get back from the providers.
 
