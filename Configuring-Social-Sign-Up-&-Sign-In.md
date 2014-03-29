@@ -1,4 +1,4 @@
-The goal of this page is to explain how to setup and configure your Twitter, GitHub and Facebook applications to use the social sign up and sign in with Drywall.
+The goal of this page is to explain how to setup and configure your Twitter, GitHub, Facebook and Google applications to use the social sign up and sign in with Drywall.
 
 ### Heads Up
 
