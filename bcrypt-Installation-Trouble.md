@@ -4,7 +4,7 @@ For some of us it's not always easy to install the `bcrypt` module.
 $ npm install bcrypt --save
 ```
 
-If you have issues installing this module, I suggest you see the dependencies over at [ncb000gt/node.bcrypt.js](https://github.com/ncb000gt/node.bcrypt.js/#dependencies). I suggest you try getting this working before using an alternative method. Who knows, it might just further enlighten you as a developer.
+If you have issues installing this module, go see the dependencies over at [ncb000gt/node.bcrypt.js](https://github.com/ncb000gt/node.bcrypt.js/#dependencies). I suggest you try getting this working before using an alternative method. Who knows, it might just further enlighten you as a developer.
 
 ### Alternatives
 
