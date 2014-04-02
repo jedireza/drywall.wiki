@@ -16,6 +16,7 @@
 
 ### Other Guides
 
+ - [[bcrypt Installation Trouble]]
  - [[Using reCAPTCHA]]
  - [[Protecting Against XSS Injection]]
  - [[Going Realtime with Socket.IO]]
