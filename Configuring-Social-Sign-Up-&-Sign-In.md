@@ -1,4 +1,4 @@
-The goal of this page is to explain how to setup and configure your Twitter, GitHub, Facebook and Google applications to use the social sign up and sign in with Drywall.
+The goal of this page is to explain how to setup and configure your Twitter, GitHub, Facebook, Google and Tumblr applications to use the social sign up and sign in with Drywall.
 
 ### Heads Up
 
@@ -93,9 +93,32 @@ exports.oauth = {
 ...
 };
 ```
+
+### Tumblr
+
+ 1. Go to `http://www.tumblr.com/oauth/apps` and login to your account
+ 2. Click the `Register application` button
+ 3. Fill out the `Application Name`, `Application Website` fields
+ 4. For the `Default callback URL` enter `http://127.0.0.1:3000/` for local development or when in production your actual domain
+ 5. Click on the `Register` button
+
+Once your app is created you can get your `OAuth Consumer Key` and `Secret Key` which you'll need to copy to your `/config.js` file.
+
+```js
+...
+exports.oauth = {
+...
+  tumblr: {
+    key: process.env.TUMBLR_OAUTH_KEY || 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
+    secret: process.env.TUMBLR_OAUTH_SECRET || 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'
+  },
+...
+};
+```
+
 ### Advanced Technical Details
 
-Drywall uses [Passport](http://passportjs.org/) for it's authentication middleware. Drywall stores the JSON data from the oauth response when using the [Twitter](https://github.com/jaredhanson/passport-twitter/), [GitHub](https://github.com/jaredhanson/passport-github/), [Facebook](https://github.com/jaredhanson/passport-facebook/) or [Google](https://github.com/jaredhanson/passport-google-oauth) strategies. Specifically the `_json` property of the `profile` returned by Passport. 
+Drywall uses [Passport](http://passportjs.org/) for it's authentication middleware. Drywall stores the `id` property from the Passport strategy returned when using the [Twitter](https://github.com/jaredhanson/passport-twitter/), [GitHub](https://github.com/jaredhanson/passport-github/), [Facebook](https://github.com/jaredhanson/passport-facebook/), [Google](https://github.com/jaredhanson/passport-google-oauth) or [Tumblr](https://github.com/jaredhanson/passport-tumblr) strategies. Specifically the `id` property of the `profile` returned by Passport. 
 
 Jared (the creator of Passport) shared some insight into using the data we get back from the providers.
 
@@ -117,7 +140,7 @@ Jared (the creator of Passport) shared some insight into using the data we get b
 
 https://github.com/jedireza/drywall/issues/71#issuecomment-29147826
 
-So basically, in Drywall we're storing the whole profile from Twitter, GitHub and Facebook. It just so happens that all three of them use JSON formatted data. Like Jared mentioned, not all providers will have that type of data formatting. Also take note that the structure of the `_json` data could change. Out of the box Drywall is only using the `id` for the social profile the other data is being stored as convenience.
+In Drywall we're just storing the `id` property of the profile from the Twitter, GitHub, Facebook, Google and Tumblr strategies, nothing more.
 
 ### Use the Force
 
