@@ -16,6 +16,7 @@
 
 ### Other Guides
 
+ - [[Issues using Gmail SMTP ]]
  - [[bcrypt Installation Trouble]]
  - [[Using reCAPTCHA]]
  - [[Protecting Against XSS Injection]]
