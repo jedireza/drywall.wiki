@@ -12,7 +12,6 @@
  - [[Dependency & Asset Check-ins]]
  - [[Deploying to Heroku]]
  - [[Deploying to Nodejitsu]]
- - Deploying to Modulus (coming soon)
 
 ### Other Guides
 
