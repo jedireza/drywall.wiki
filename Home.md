@@ -21,3 +21,4 @@
  - [[Protecting Against XSS Injection]]
  - [[Going Realtime with Socket.IO]]
  - [[Added Email Verification with Social Sign Up]]
+ - [[LDAP Integration with Passport.js]]
