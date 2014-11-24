@@ -25,7 +25,7 @@ LocalStrategy = require('passport-local').Strategy,
 with
 
 ```js
-req._passport.instance.authenticate('ldapauth', function(err, user, info) {
+var LdapStrategy = require('passport-ldapauth').Strategy,
 ```
 
 and then replacing the entire
