@@ -1,5 +1,11 @@
 This guide was sent in by @solomongifford. If there are any typos or changes that need to be made, please open an issue and mention that handle.
 
+### Step 0:
+
+```bash
+$ npm install passport-ldapauth --save
+```
+
 ### Step 1:
 
 We need to tell the login process to use the `ldapauth` authenticate by changing the following line in `/views/login/index.js` from
