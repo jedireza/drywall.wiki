@@ -19,8 +19,6 @@ $ heroku addons:add mongolab
 $ echo 'web: node app.js' > Procfile
 $ npm install
 $ npm install grunt-cli -g
-$ npm install bower -g
-$ bower install
 $ mv config.example.js config.js
 $ grunt build
 $ git add . -A
