@@ -12,7 +12,7 @@ Be sure to commit dependencies and minified public assets to your code base. Thi
 
 ### Why Should I Check-in These Files?
 
-https://npmjs.org/doc/faq.html#Should-I-check-my-node_modules-folder-into-git
+https://docs.npmjs.com/misc/faq#should-i-check-my-node_modules-folder-into-git
 
  > Check node_modules into git for things you deploy, such as websites and apps.
 
