@@ -76,7 +76,7 @@ app.io.set('authorization', socketPassport.authorize({
   key: 'connect.sid',
   secret: app.get('crypto-key'),
   store: app.sessionStore,
-  fail: function(data, accept) {
+  fail: function(data, message, error, accept) {
     accept(null, false);
   },
   success: function(data, accept) {
@@ -115,8 +115,8 @@ Create the file `/events/about/index.js` with the following code:
 exports.join = function(app, socket){
   return function() {
     socket.visitor = 'guest';
-    if (socket.handshake.user) {
-      socket.visitor = socket.handshake.user.username;
+    if (socket.request.user) {
+      socket.visitor = socket.request.user.username;
     }
     
     socket.join('/about/');
@@ -131,7 +131,7 @@ exports.send = function(app, socket){
 };
 ```
 
-Thanks to the `npm/passport.socketio` module we setup eariler, we can use `socket.handshake.user` to get access to our Passport session.
+Thanks to the `npm/passport.socketio` module we setup eariler, we can use `socket.request.user` to get access to our Passport session.
 
 It's worth noting that we're putting this code in the `/events/` directory and not the `/views/` directory. These are not views, they don't render any templates and they shouldn't cloud that part of our app logic.
 
