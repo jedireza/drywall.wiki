@@ -94,6 +94,14 @@ exports.oauth = {
 };
 ```
 
+Update 6/21/2015: Google may have updated their control panel. If you're getting `failed to fetch user profile` or `Access Not Configured. The API (Google+ API) is not enabled for your project.`, you may need to:
+
+ - Go to https://console.developers.google.com
+ - Selected my app
+ - Go to the APIs & auth > APIs screen
+ - Choose Social APIs > Google+ API 
+ - Click enable API button
+
 ### Tumblr
 
  1. Go to `http://www.tumblr.com/oauth/apps` and login to your account
