@@ -40,7 +40,14 @@ Ok cool. I just wanted you to know that stuff before blindly swapping the module
 
 _One occurrence. Version numbers may be different._
 
-#### Step #2 - Update `/schema/User.js`
+#### Step #2 - Update `./init.js`
+
+```diff
+-  var bcrypt = require('bcrypt');
++  var bcrypt = require('bcryptjs');
+```
+
+#### Step #3 - Update `/schema/User.js`
 
 ```diff
 -  var bcrypt = require('bcrypt');
