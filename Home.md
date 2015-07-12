@@ -15,6 +15,7 @@
 
 ### Other Guides
 
+ - [[Trouble sending email]]
  - [[Issues using Gmail SMTP ]]
  - [[bcrypt Installation Trouble]]
  - [[Using reCAPTCHA]]
