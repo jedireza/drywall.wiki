@@ -101,6 +101,28 @@ userSchema.methods.defaultReturnUrl = function() {
 ...
 ```
 
+And don't forget to extend the `canPlayRoleOf` method also
+
+```js
+...
+userSchema.methods.canPlayRoleOf = function(role) {
+  if (role === "admin" && this.roles.admin) {
+    return true;
+  }
+
+  if (role === "account" && this.roles.account) {
+    return true;
+  }
+
+  if (role === "affiliate" && this.roles.affiliate) {
+    return true;
+  }
+
+  return false;
+};
+...
+```
+
 #### Step 4
 
 Update the `passport.deserializeUser` method in the `/passport.js` file to populate the affiliate role too.
