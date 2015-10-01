@@ -36,15 +36,31 @@ app.server = http.createServer(app);
 
 //setup socket.io
 app.io = require('socket.io').listen(app.server);
+
+//setup session store
+app.sessionStore = new mongoStore({ url: config.mongodb.uri });
 ...
 ```
 
-Now where we configure passport, we need to extend the arguments, so that the `express` is in scope for `/passport.js`. Then after we define our normal express routes, we'll define our socket routes (more on this in Step #4).
+Make sure that your session store is then set `app.sessionStore`:
+
+```js
+...
+app.use(session({
+  resave: true,
+  saveUninitialized: true,
+  secret: config.cryptoKey,
+  store: app.sessionStore // set session store here
+}));
+...
+```
+
+Now where we configure passport, we need to extend the arguments, so that the `express`, `cookieParser`, and `config` are in scope for `/passport.js`. Then after we define our normal express routes, we'll define our socket routes (more on this in Step #4).
 
 ```js
 ...
 //config passport
-require('./passport')(app, passport, express);
+require('./passport')(app, passport, express, cookieParser, config);
 
 //route requests
 require('./routes')(app, passport);
@@ -61,7 +77,7 @@ Remember in Step #2 how we added the `express` argument so it was in scope here?
 ```js
 'use strict';
 
-exports = module.exports = function(app, passport, express) {
+exports = module.exports = function(app, passport, express, cookieParser, config) {
 ...
 ```
 
@@ -72,9 +88,9 @@ Now before our `passport.serializeUser` method we setup the `passport.socketio` 
 var socketPassport = require('passport.socketio');
 
 app.io.set('authorization', socketPassport.authorize({
-  cookieParser: express.cookieParser,
+  cookieParser: cookieParser,
   key: 'connect.sid',
-  secret: app.get('crypto-key'),
+  secret: config.cryptoKey,
   store: app.sessionStore,
   fail: function(data, message, error, accept) {
     accept(null, false);
