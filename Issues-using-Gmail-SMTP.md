@@ -21,6 +21,10 @@ Another reason this could happen is because you have 2-factor/2-step authorizati
 
 Special thanks to @johnkors for sharing this.
 
+### Potential Cause #3
+
+Enable access for less secure apps at https://www.google.com/settings/security/lesssecureapps
+
 ### Use the Force
 
 I hope this was helpful. If you have questions or think this page should be expanded please contribute by opening an issue or updating this page.
