@@ -6,6 +6,8 @@ $ npm install bcrypt --save
 
 If you have issues installing this module, go see the dependencies over at [ncb000gt/node.bcrypt.js](https://github.com/ncb000gt/node.bcrypt.js/#dependencies). I suggest you try getting this working before using an alternative method. Who knows, it might just further enlighten you as a developer.
 
+If you find a problem with "node-gyp" then follow the various [installation procedures](https://github.com/nodejs/node-gyp#installation)  of node-gyp. node-gyp is a Node.js native addon build tool, essential for bcrypt installation. 
+
 ### Alternatives
 
 There have been requests for Drywall to use alternative modules instead. Some other modules are:
