@@ -6,7 +6,7 @@ The goal of this page is to explain the reasons and potential use cases behind t
 
 ### Overview
 
-Statues and Categories address two very common needs. Managing state of documents (with logging) and classifying documents.
+Statuses and Categories address two very common needs. Managing state of documents (with logging) and classifying documents.
 
 __What is the `pivot` field used for?__ This is used as a grouping mechanism. I could have use a pivot of `Account` for my Account specific statuses. I could also have a `BlogPost` pivot used for blog posts. This way I don't need to make multiple collections and/or schemas that are almost identical. It's very open ended, feel free to change it up.
 
