@@ -74,13 +74,13 @@ However JavaScript doesn't have a cross-platform encoder/decoder built in. There
 
 Luckily for us JavaScript does have `escape` and `unescape` functions built in, and they work in the browser and on the server. They don't just do HTML encoding though. 
 
-__`escpape`__
+__`escape`__
 
  > Encodes a string, replacing all characters except for ASCII digits, lower and upper case letters, and the characters * + - . / @ _ with a hexadecimal escape sequence.
 
 Source: https://developer.mozilla.org/en-US/docs/Web/API/Window.escape
 
-__`unescpape`__
+__`unescape`__
 
  > Decodes a value that has been encoded in hexadecimal (e.g., a cookie) including characters not escaped by window.escape.
 
